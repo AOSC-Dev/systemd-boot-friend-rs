@@ -2,8 +2,8 @@
 
 use anyhow::Result;
 use i18n_embed::{
-    fluent::{fluent_language_loader, FluentLanguageLoader},
     DesktopLanguageRequester, LanguageLoader,
+    fluent::{FluentLanguageLoader, fluent_language_loader},
 };
 use lazy_static::lazy_static;
 use rust_embed::RustEmbed;
@@ -30,14 +30,10 @@ lazy_static! {
 struct Localizations;
 
 fn load_i18n() -> Result<FluentLanguageLoader> {
-    let language_loader: FluentLanguageLoader = fluent_language_loader!();
+    let language_loader: FluentLanguageLoader =
+        fluent_language_loader!(fallback_languages = ["en-US"]);
     let requested_languages = DesktopLanguageRequester::requested_languages();
-    let fallback_language: Vec<LanguageIdentifier> = vec!["en-US".parse().unwrap()];
-    let languages: Vec<LanguageIdentifier> = requested_languages
-        .into_iter()
-        .chain(fallback_language)
-        .collect();
-    language_loader.load_languages(&Localizations, &languages)?;
+    let languages = i18n_embed::select(&language_loader, &Localizations, &requested_languages)?;
 
     Ok(language_loader)
 }
