@@ -2,12 +2,11 @@
 
 use anyhow::Result;
 use i18n_embed::{
-    DesktopLanguageRequester, LanguageLoader,
+    DesktopLanguageRequester,
     fluent::{FluentLanguageLoader, fluent_language_loader},
 };
 use lazy_static::lazy_static;
 use rust_embed::RustEmbed;
-use unic_langid::LanguageIdentifier;
 
 #[macro_export]
 macro_rules! fl {
@@ -33,7 +32,7 @@ fn load_i18n() -> Result<FluentLanguageLoader> {
     let language_loader: FluentLanguageLoader =
         fluent_language_loader!(fallback_languages = ["en-US"]);
     let requested_languages = DesktopLanguageRequester::requested_languages();
-    let languages = i18n_embed::select(&language_loader, &Localizations, &requested_languages)?;
+    let _languages = i18n_embed::select(&language_loader, &Localizations, &requested_languages)?;
 
     Ok(language_loader)
 }

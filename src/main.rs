@@ -78,7 +78,7 @@ fn init(config: &Config) -> Result<()> {
 
     let sbconf = Rc::new(RefCell::new(SystemdBootConf::new(
         dest_mountpoint.join("loader/"),
-        (&config.esp_mountpoint).to_path_buf(),
+        config.esp_mountpoint.to_path_buf(),
         libsdbootconf::Config::default(),
         Vec::new(),
     )));
@@ -147,7 +147,7 @@ fn main() -> Result<()> {
     let sbconf = Rc::new(RefCell::new(
         SystemdBootConf::load(
             dest_mountpoint.join("loader/"),
-            (&config.esp_mountpoint).to_path_buf(),
+            config.esp_mountpoint.to_path_buf(),
         )
         .map_err(|_| anyhow!(fl!("info_path_not_exist")))?,
     ));
