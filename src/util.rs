@@ -1,6 +1,6 @@
 use crate::{config::Config, fl, kernel::Kernel};
-use anyhow::{bail, Result};
-use dialoguer::{theme::ColorfulTheme, MultiSelect, Select};
+use anyhow::{Result, bail};
+use dialoguer::{MultiSelect, Select, theme::ColorfulTheme};
 use libsdbootconf::SystemdBootConf;
 use std::{cell::RefCell, rc::Rc};
 

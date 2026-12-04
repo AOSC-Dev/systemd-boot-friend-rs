@@ -1,10 +1,10 @@
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 use nom::{
+    IResult, Parser,
     bytes::complete::{tag, take_until},
     character::complete::digit1,
     combinator::{map_res, opt},
     sequence::preceded,
-    IResult, Parser,
 };
 use std::fmt;
 
